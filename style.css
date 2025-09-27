@@ -1,0 +1,706 @@
+@font-face {
+    font-family: "Melodrama";
+    src: url("./melodrama/Melodrama-Bold.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-color: #ededed;
+    --text-color: #071013;
+    --hylit-color: #6153CC;
+    /* 8DE969 */
+    --bg-color-rgb: 255, 255, 255;
+    --hylit-color-rgb: 97, 83, 204;
+}
+
+::selection {
+    background-color: var(--hylit-color);
+    color: var(--text-color);
+}
+
+body {
+    width: 100%;
+    background-color: var(--bg-color);
+    background-color: #071013;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    z-index: 1000;
+}
+
+nav {
+    width: calc(100% - 110px);
+    height: 60px;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    border-bottom: 2px solid var(--text-color);
+    backdrop-filter: blur(4px);
+    /* background-color: #6153CC; */
+}
+
+nav h1 {
+    color: var(--text-color);
+    font-family: "Melodrama", serif;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    /* background-color: darkcyan; */
+}
+
+nav ul li:first-child {
+    margin-left: 0;
+}
+
+nav ul li {
+    margin-left: 16px;
+}
+
+nav ul li a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+nav ul li button {
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 2px solid var(--text-color);
+    border-radius: 12px;
+    transition: background-color 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+nav ul li button:hover {
+    background-color: var(--hylit-color);
+}
+
+nav ul li button a {
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+main {
+    width: 100%;
+}
+
+main .hero {
+    width: 100%;
+    height: 100vh;
+    /* margin-top: 60px; */
+    /* background: linear-gradient(to top, rgba(var(--bg-color-rgb), 0.7) 0%, rgba(var(--hylit-color-rgb), 0.7) 100%); */
+    /* background: linear-gradient(to bottom, var(--hylit-color) 0%, var(--bg-color) 100%); */
+    display: flex;
+    flex-direction: column;
+    padding: 80px 20px 0 20px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 96px;
+    background: url(assets/bg2.jpg);
+    background-repeat: repeat;
+    background-position: bottom;
+    background-size: cover;
+    /* background-blend-mode: luminosity; */
+}
+
+section {
+    border-bottom: 1px solid var(--text-color);
+}
+
+main .hero .title {
+    display: flex;
+    /* background-color: #fff; */
+    flex-direction: column;
+    align-items: center;
+}
+
+main .hero .title h3 {
+    font-family: "Melodrama", serif;
+    font-size: 16vw;
+    color: var(--text-color);
+    letter-spacing: -8px;
+}
+
+/* main .hero .title h3 span {
+    font-family: "Melodrama", serif;
+    font-size: 16vw;
+    color: transparent;
+    -webkit-text-stroke: 4px var(--text-color);
+} */
+
+main .hero .title p {
+    font-family: "Bricolage Grotesque", serif;
+    font-size: 3vw;
+    color: var(--text-color);
+}
+
+main .hero .title p span {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 3vw;
+    padding: 0 10px;
+    color: var(--text-color);
+    /* background-color: var(--hylit-color); */
+    border: 2px solid var(--text-color);
+    border-radius: 8px;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+main .hero .title p span:hover {
+    transform: translateY(-2px);
+    background-color: var(--hylit-color);
+}
+
+main .hero .buttons {
+    display: flex;
+    gap: 24px;
+}
+
+main .hero .buttons button {
+    padding: 12px 24px;
+    background-color: transparent;
+    border-radius: 16px;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    transition: transform 0.3s, background-color 0.3s;
+    border: 2px solid var(--text-color);
+}
+
+main .hero .buttons button:hover {
+    transform: translateY(-2px);
+    background-color: var(--hylit-color);
+}
+
+main .about {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    /* background-color: chocolate; */
+}
+
+main .about h3 {
+    font-family: "Melodrama", serif;
+    font-size: 8vw;
+    color: var(--text-color);
+    letter-spacing: -2px;
+}
+
+main .about .map {
+    width: 100%;
+    /* padding: 20px; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-areas:
+        "step-4 step-1"
+        "step-2 step-5"
+        "step-6 step-3";
+    /* background-color: blue; */
+}
+
+main .about .map .step {
+    width: fit-content;
+    /* height: 100%; */
+    /* background-color: #d35757; */
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--text-color);
+    margin: 0 35px;
+    border-radius: 16px;
+    padding: 0 16px;
+    font-family: "Bricolage Grotesque", sans-serif;
+    transition: all 0.4s ease-in-out;
+}
+
+main .about .map .step-1 {
+    grid-area: step-1;
+}
+
+main .about .map .step-2 {
+    grid-area: step-2;
+    margin-right: 0;
+}
+
+main .about .map .step-3 {
+    grid-area: step-3;
+}
+
+main .about .map .step-4 {
+    grid-area: step-4;
+}
+
+main .about .map .step-5 {
+    grid-area: step-5;
+    margin-left: 0;
+}
+
+main .about .map .step-6 {
+    grid-area: step-6;
+}
+
+main .about .map .step-4,
+main .about .map .step-5,
+main .about .map .step-6 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border: none;
+}
+
+main .about .map .step-4 h1,
+main .about .map .step-5 h1,
+main .about .map .step-6 h1 {
+    border: none;
+    font-size: 12vw;
+    /* width: 100%; */
+    display: flex;
+    justify-content: center;
+    background: url(assets/bg2.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    /* -webkit-text-stroke: 2px var(--text-color); */
+}
+
+
+main .about .map .step .step-desc {
+    padding: 8px;
+    /* background-color: brown; */
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+}
+
+main .about .map .step .step-desc h3 {
+    font-size: 2rem;
+    font-family: "Bricolage Grotesque", sans-serif;
+    padding-left: 8px;
+}
+
+main .about .map .step .step-desc p {
+    font-size: 1.5rem;
+    /* padding: 8px; */
+}
+
+main .about .map .step img {
+    width: 20vw;
+    mix-blend-mode: multiply;
+}
+
+main .features {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+main .features h3 {
+    font-family: "Melodrama", serif;
+    font-size: 8vw;
+    color: var(--text-color);
+    letter-spacing: -2px;
+}
+
+main .features .features-set {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    /* gap: 50px; */
+    width: 100%;
+    padding: 20px;
+}
+
+main .features .features-set .feature {
+    border: 2px solid var(--text-color);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.4s;
+    margin: 35px;
+    /* height: 200px; */
+}
+
+main .features .features-set .feature:hover {
+    /* background-color: var(--hylit-color); */
+    background: url(assets/bg2.jpg);
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: cover;
+}
+
+main .features .features-set .feature h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+main .features .features-set .feature p {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--text-color);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+main .standout {
+    background-color: var(--bg-color);
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    justify-content: flex-start;
+    /* background-color: chartreuse; */
+}
+
+main .standout h3 {
+    font-family: "Melodrama", serif;
+    font-size: 8vw;
+    color: var(--text-color);
+    letter-spacing: -2px;
+}
+
+main .standout .stands {
+    width: 100%;
+    height: fit-content;
+    padding: 20px 35px;
+    padding-top: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    flex-basis: 500px;
+    /* z-index: 1; */
+}
+
+main .standout .stands .stand {
+    width: 22%;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--text-color);
+    transition: all 0.4s ease-in-out;
+    border-radius: 16px;
+    overflow: hidden;
+    /* z-index: 1; */
+    /* flex-shrink: 1; */
+    /* padding: 16px; */
+}
+
+main .standout .stands .stand h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+main .standout .stands .stand p {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2vw;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    visibility: hidden;
+    white-space: wrap;
+}
+
+main .standout .stands .stand:hover {
+    background: url(assets/bg2.jpg);
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: cover;
+    height: 300px;
+}
+
+main .standout .stands .stand:hover p {
+    visibility: visible;
+}
+
+main .skills-form-section {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 55px;
+    align-items: center;
+    justify-content: flex-start;
+    /* background-color: burlywood; */
+}
+
+main .skills-form-section h3 {
+    font-family: "Melodrama", serif;
+    font-size: 8vw;
+    color: var(--text-color);
+    letter-spacing: -2px;
+}
+
+main .skills-form-section form {
+    width: 100%;
+    /* max-width: 600px; */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 2px solid var(--text-color);
+    padding: 20px;
+    border-radius: 16px;
+    transition: all 0.4s ease-in-out;
+}
+
+main .skills-form-section form .skills-form {
+    display: none;
+}
+
+main .skills-form-section form .skills-form.active {
+    display: block;
+}
+
+main .skills-form-section form h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    color: var(--text-color);
+    padding: 8px 16px;
+    padding-bottom: 0px;
+    /* background-color: blanchedalmond; */
+}
+
+main .skills-form-section form .alert {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.6rem;
+    color: var(--hylit-color);
+    margin-left: 16px;
+    font-weight: 800;
+    background-color: transparent;
+}
+
+main .skills-form-section form .questions .question {
+    margin-top: 24px;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+}
+
+main .skills-form-section form .questions .question .options input[type="radio"] {
+    display: none;
+}
+
+main .skills-form-section form .questions .question .options label {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid var(--text-color);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin: 4px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+main .skills-form-section form .questions .question .options label:hover {
+    background-color: var(--hylit-color);
+}
+
+main .skills-form-section form .questions .question .options input[type="radio"]:checked+label {
+    background-color: transparent;
+    color: var(--text-color);
+    font-weight: 700;
+    border-color: var(--hylit-color);
+}
+
+main .skills-form-section form .questions .question .question-text p {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    padding: 8px 16px;
+
+}
+
+main .skills-form-section form .questions .question .options {
+    margin-left: 40px;
+}
+
+main .skills-form-section form .questions .question .options label {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-right: 16px;
+}
+
+main .skills-form-section form .next-btn-div {
+    /* background-color: bisque; */
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+main .skills-form-section form .next-btn-div button {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    padding: 12px 24px;
+    background-color: transparent;
+    border: 2px solid var(--text-color);
+    border-radius: 16px;
+    width: 160px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.4s ease-in-out;
+}
+
+main .skills-form-section form .next-btn-div button:hover {
+    background-color: var(--hylit-color);
+}
+
+main .skills-form-section form #results {
+    background-color: var(--bg-color);
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid var(--text-color);
+    border-radius: 12px;
+    /* background-color: burlywood; */
+}
+
+main .skills-form-section form #results h2 {
+    margin-bottom: 10px;
+    color: var(--text-color);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+main .skills-form-section form #results h2 span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    background-color: var(--hylit-color);
+    padding: 0 8px;
+    border-radius: 12px;
+}
+
+main .skills-form-section form #results p {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    font-family: "Bricolage Grotesque", sans-serif;
+    /* margin-left: -15px; */
+}
+
+main .skills-form-section form #results button {
+    padding: 10px 20px;
+    border: 1px solid var(--text-color);
+    border-radius: 16px;
+    background-color: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: all 0.4s ease-in-out;
+}
+main .skills-form-section form #results button:hover {
+    background: url(assets/bg2.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+footer {
+    width: 100%;
+    height: calc(100vh - 60px);
+    background: linear-gradient(to top, var(--hylit-color) 0%, var(--bg-color) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+footer h1 {
+    font-size: 15vw;
+    font-family: "Melodrama", serif;
+}
+
+@media screen and (max-width: 768px) {
+    main .about .map {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, auto);
+        grid-template-areas:
+            "step-1"
+            "step-4"
+            "step-2"
+            "step-5"
+            "step-3"
+            "step-6";
+    }
+
+    main .about .map .step {
+        flex-direction: column;
+        align-items: center;
+        width: 75vw;
+    }
+
+    main .about .map .step img {
+        border-radius: 16px;
+        width: 70vw;
+    }
+
+    main .about .map .step .step-number {
+        width: 100px;
+        font-size: 2rem;
+        text-align: left;
+    }
+
+    main .about .map .step .step-desc h3 {
+        font-size: 1.5rem;
+    }
+
+    main .about .map .step .step-desc p {
+        font-size: 1rem;
+    }
+
+}

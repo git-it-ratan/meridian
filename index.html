@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+    <title>GoalGuide</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>GoalGuide</h1>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><button><a href="#">Roadmap</a></button></li>
+                <li><button><a href="#">Role Match</a></button></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="wrapper">
+        <section class="hero content">
+            <div class="title">
+                <h3>Goal<span>Guide</span></h3>
+                <p>Know your future with <span>AI.</span></p>
+            </div>
+            <div class="buttons">
+                <button class="feature-button">Check the Roadmap</button>
+                <button class="feature-button">Role Match</button>
+            </div>
+        </section>
+        <section class="about content">
+            <h3>How It Works</h3>
+            <div class="map">
+                <div class="step step-1">
+                    <img src="assets/input.png" alt="">
+                    <div class="step-desc">
+                        <h3>Enter Your Skills</h3>
+                        <p class="step-desc">Start by entering your skills, interests, or a specific field you’re
+                            passionate about. Our AI will analyze your input to understand your strengths and
+                            preferences.</p>
+                    </div>
+                </div>
+                <div class="step step-2">
+                    <img src="assets/ai.png" alt="">
+                    <div class="step-desc">
+                        <h3>AI Analysis</h3>
+                        <p class="step-desc">Using advanced AI (powered by Gemini), GoalGuide matches your skills with
+                            real-world opportunities and creates personalized insights just for you.</p>
+                    </div>
+                </div>
+                <div class="step step-3">
+                    <img src="assets/roadmap.png" alt="">
+                    <div class="step-desc">
+                        <h3>Get Your Career Path</h3>
+                        <p class="step-desc">Receive a customized career roadmap with recommended roles, courses, and
+                            learning steps to guide you toward achieving your future goals.</p>
+                    </div>
+                </div>
+                <div class="step step-4">
+                    <h1>1</h1>
+                </div>
+                <div class="step step-5">
+                    <h1>2</h1>
+                </div>
+                <div class="step step-6">
+                    <h1>3</h1>
+                </div>
+        </section>
+
+        <section class="features content">
+            <h3>Features</h3>
+            <div class="features-set">
+                <div class="feature">
+                    <h3>Career Roadmap Generator</h3>
+                    <p>Enter a skill and instantly receive a personalized roadmap that guides you through the right
+                        courses, colleges, and steps to achieve your career goals.</p>
+                </div>
+                <div class="feature">
+                    <h3>Role Match</h3>
+                    <p>Input your skills, and our AI matches you with the most suitable career roles — helping you
+                        discover opportunities that align with your strengths.</p>
+                </div>
+                <div class="feature">
+                    <h3>AI-Powered Insights</h3>
+                    <p>GoalGuide uses cutting-edge AI (Gemini API) to analyze your skills and interests, ensuring
+                        accurate and future-ready career recommendations.</p>
+                </div>
+                <div class="feature">
+                    <h3>User-Friendly & Accessible</h3>
+                    <p>With a simple, interactive design, GoalGuide makes career planning easy and accessible for
+                        students and professionals alike.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="standout content">
+            <h3>Why choose GoalGuide?</h3>
+            <div class="stands">
+                <div class="stand">
+                    <h3>Personalized Career Paths</h3>
+                    <p>No more one-size-fits-all advice — get guidance tailored to your unique skills and goals.</p>
+                </div>
+                <div class="stand">
+                    <h3>Powered by <br> AI</h3>
+                    <p>Backed by Google’s Gemini API, ensuring smart, reliable, and future-ready insights.</p>
+                </div>
+                <div class="stand">
+                    <h3>Clarity in Confusion</h3>
+                    <p>Cut through the noise of endless career options with step-by-step guidance.</p>
+                </div>
+                <div class="stand">
+                    <h3>Designed for Everyone</h3>
+                    <p>From students to professionals, GoalGuide is simple, accessible, and easy to use.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="skills-form-section content">
+            <h3>Skills Assessment</h3>
+            <form>
+                <div class="skills-form active" id="ss-form">
+                    <h4>Step 1 of 3: Soft Skills</h4>
+                    <p class="alert">Please select your proficiency level for each skill.</p>
+                    <div class="questions">
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q1.</span> How good are you at clearly expressing
+                                    your ideas, both written and spoken?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="ss-q1-excellent" name="ss-q1" value="excellent">
+                                <label for="ss-q1-excellent">Excellent</label>
+
+                                <input type="radio" id="ss-q1-good" name="ss-q1" value="good">
+                                <label for="ss-q1-good">Good</label>
+
+                                <input type="radio" id="ss-q1-average" name="ss-q1" value="average">
+                                <label for="ss-q1-average">Average</label>
+
+                                <input type="radio" id="ss-q1-not-good" name="ss-q1" value="not good">
+                                <label for="ss-q1-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q2.</span> How comfortable are you working and
+                                    collaborating in a team?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="ss-q2-excellent" name="ss-q2" value="excellent">
+                                <label for="ss-q2-excellent">Excellent</label>
+
+                                <input type="radio" id="ss-q2-good" name="ss-q2" value="good">
+                                <label for="ss-q2-good">Good</label>
+
+                                <input type="radio" id="ss-q2-average" name="ss-q2" value="average">
+                                <label for="ss-q2-average">Average</label>
+
+                                <input type="radio" id="ss-q2-not-good" name="ss-q2" value="not good">
+                                <label for="ss-q2-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q3.</span> How well can you guide, motivate, or take
+                                    responsibility for a group?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="ss-q3-excellent" name="ss-q3" value="excellent">
+                                <label for="ss-q3-excellent">Excellent</label>
+
+                                <input type="radio" id="ss-q3-good" name="ss-q3" value="good">
+                                <label for="ss-q3-good">Good</label>
+
+                                <input type="radio" id="ss-q3-average" name="ss-q3" value="average">
+                                <label for="ss-q3-average">Average</label>
+
+                                <input type="radio" id="ss-q3-not-good" name="ss-q3" value="not good">
+                                <label for="ss-q3-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q4.</span> How good are you at analyzing challenges
+                                    and finding solutions?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="ss-q4-excellent" name="ss-q4" value="excellent">
+                                <label for="ss-q4-excellent">Excellent</label>
+
+                                <input type="radio" id="ss-q4-good" name="ss-q4" value="good">
+                                <label for="ss-q4-good">Good</label>
+
+                                <input type="radio" id="ss-q4-average" name="ss-q4" value="average">
+                                <label for="ss-q4-average">Average</label>
+
+                                <input type="radio" id="ss-q4-not-good" name="ss-q4" value="not good">
+                                <label for="ss-q4-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q5.</span> How well do you manage your time and meet
+                                    deadlines?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="ss-q5-excellent" name="ss-q5" value="excellent">
+                                <label for="ss-q5-excellent">Excellent</label>
+
+                                <input type="radio" id="ss-q5-good" name="ss-q5" value="good">
+                                <label for="ss-q5-good">Good</label>
+
+                                <input type="radio" id="ss-q5-average" name="ss-q5" value="average">
+                                <label for="ss-q5-average">Average</label>
+
+                                <input type="radio" id="ss-q5-not-good" name="ss-q5" value="not good">
+                                <label for="ss-q5-not-good">Not Good</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-btn-div">
+                        <button class="next-button" id="ss-next-button">Next</button>
+                    </div>
+                </div>
+                <div class="skills-form" id="hs-form">
+                    <h4>Step 2 of 3: Hard Skills</h4>
+                    <p class="alert">Please select your proficiency level for each skill.</p>
+                    <div class="questions">
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q1.</span> How confident are you in your coding or
+                                    programming abilities?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="hs-q1-excellent" name="hs-q1" value="excellent">
+                                <label for="hs-q1-excellent">Excellent</label>
+
+                                <input type="radio" id="hs-q1-good" name="hs-q1" value="good">
+                                <label for="hs-q1-good">Good</label>
+
+                                <input type="radio" id="hs-q1-average" name="hs-q1" value="average">
+                                <label for="hs-q1-average">Average</label>
+
+                                <input type="radio" id="hs-q1-not-good" name="hs-q1" value="not good">
+                                <label for="hs-q1-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q2.</span> How good are you at understanding and
+                                    applying mathematical or analytical concepts?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="hs-q2-excellent" name="hs-q2" value="excellent">
+                                <label for="hs-q2-excellent">Excellent</label>
+
+                                <input type="radio" id="hs-q2-good" name="hs-q2" value="good">
+                                <label for="hs-q2-good">Good</label>
+
+                                <input type="radio" id="hs-q2-average" name="hs-q2" value="average">
+                                <label for="hs-q2-average">Average</label>
+
+                                <input type="radio" id="hs-q2-not-good" name="hs-q2" value="not good">
+                                <label for="hs-q2-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q3.</span> How skilled are you at using digital
+                                    tools/software (e.g., MS Excel, Photoshop, IDEs, CAD)</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="hs-q3-excellent" name="hs-q3" value="excellent">
+                                <label for="hs-q3-excellent">Excellent</label>
+
+                                <input type="radio" id="hs-q3-good" name="hs-q3" value="good">
+                                <label for="hs-q3-good">Good</label>
+
+                                <input type="radio" id="hs-q3-average" name="hs-q3" value="average">
+                                <label for="hs-q3-average">Average</label>
+
+                                <input type="radio" id="hs-q3-not-good" name="hs-q3" value="not good">
+                                <label for="hs-q3-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q4.</span> How well can you research, gather, and
+                                    apply technical knowledge to solve problems?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="hs-q4-excellent" name="hs-q4" value="excellent">
+                                <label for="hs-q4-excellent">Excellent</label>
+
+                                <input type="radio" id="hs-q4-good" name="hs-q4" value="good">
+                                <label for="hs-q4-good">Good</label>
+
+                                <input type="radio" id="hs-q4-average" name="hs-q4" value="average">
+                                <label for="hs-q4-average">Average</label>
+
+                                <input type="radio" id="hs-q4-not-good" name="hs-q4" value="not good">
+                                <label for="hs-q4-not-good">Not Good</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q5.</span> How comfortable are you with learning and
+                                    adapting to new technologies or tools?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="hs-q5-excellent" name="hs-q5" value="excellent">
+                                <label for="hs-q5-excellent">Excellent</label>
+
+                                <input type="radio" id="hs-q5-good" name="hs-q5" value="good">
+                                <label for="hs-q5-good">Good</label>
+
+                                <input type="radio" id="hs-q5-average" name="hs-q5" value="average">
+                                <label for="hs-q5-average">Average</label>
+
+                                <input type="radio" id="hs-q5-not-good" name="hs-q5" value="not good">
+                                <label for="hs-q5-not-good">Not Good</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-btn-div">
+                        <button class="prev-button" id="hs-prev-button">Previous</button>
+                        <button class="next-button" id="hs-next-button">Next</button>
+                    </div>
+                </div>
+                <div class="skills-form" id="pt-form">
+                    <h4>Step 3 of 3: Personality Traits</h4>
+                    <p class="alert">Please select the option that best describes your preferences.</p>
+                    <div class="questions">
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q1.</span> Do you prefer working independently or in
+                                    a team?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="pt-q1-excellent" name="pt-q1" value="independently">
+                                <label for="pt-q1-excellent">Independently</label>
+
+                                <input type="radio" id="pt-q1-good" name="pt-q1" value="mostly independently">
+                                <label for="pt-q1-good">Mostly Independently</label>
+
+                                <input type="radio" id="pt-q1-average" name="pt-q1" value="balanced">
+                                <label for="pt-q1-average">Balanced</label>
+
+                                <input type="radio" id="pt-q1-not-good" name="pt-q1" value="team-oriented">
+                                <label for="pt-q1-not-good">Team-Oriented</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q2.</span> How do you handle stressful or
+                                    high-pressure situations?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="pt-q2-excellent" name="pt-q2" value="very well">
+                                <label for="pt-q2-excellent">Very Well</label>
+
+                                <input type="radio" id="pt-q2-good" name="pt-q2" value="well">
+                                <label for="pt-q2-good">Well</label>
+
+                                <input type="radio" id="pt-q2-average" name="pt-q2" value="average">
+                                <label for="pt-q2-average">Average</label>
+
+                                <input type="radio" id="pt-q2-not-good" name="pt-q2" value="poorly">
+                                <label for="pt-q2-not-good">Poorly</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q3.</span> Are you more detail-oriented or
+                                    big-picture focused?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="pt-q3-excellent" name="pt-q3" value="highly detail-oriented">
+                                <label for="pt-q3-excellent">Highly Detail-Oriented</label>
+
+                                <input type="radio" id="pt-q3-good" name="pt-q3" value="somewhat detail-oriented">
+                                <label for="pt-q3-good">Somewhat Detail-Oriented</label>
+
+                                <input type="radio" id="pt-q3-average" name="pt-q3" value="balanced">
+                                <label for="pt-q3-average">Balanced</label>
+
+                                <input type="radio" id="pt-q3-not-good" name="pt-q3" value="big-picture focused">
+                                <label for="pt-q3-not-good">Big-Picture Focused</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q4.</span> How open are you to taking risks and
+                                    trying out new ideas?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="pt-q4-excellent" name="pt-q4" value="very open">
+                                <label for="pt-q4-excellent">Very Open</label>
+
+                                <input type="radio" id="pt-q4-good" name="pt-q4" value="open">
+                                <label for="pt-q4-good">Open</label>
+
+                                <input type="radio" id="pt-q4-average" name="pt-q4" value="cautious">
+                                <label for="pt-q4-average">Cautious</label>
+
+                                <input type="radio" id="pt-q4-not-good" name="pt-q4" value="risk-averse">
+                                <label for="pt-q4-not-good">Risk-Averse</label>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Q5.</span> How important is creativity and innovation
+                                    in the way you work?</p>
+                            </div>
+                            <div class="options">
+                                <input type="radio" id="pt-q5-excellent" name="pt-q5" value="extremely important">
+                                <label for="pt-q5-excellent">Extremely Important</label>
+
+                                <input type="radio" id="pt-q5-good" name="pt-q5" value="important">
+                                <label for="pt-q5-good">Important</label>
+
+                                <input type="radio" id="pt-q5-average" name="pt-q5" value="somewhat important">
+                                <label for="pt-q5-average">Somewhat Important</label>
+
+                                <input type="radio" id="pt-q5-not-good" name="pt-q5" value="not important">
+                                <label for="pt-q5-not-good">Not Important</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-btn-div">
+                        <button class="prev-button" id="pt-prev-button">Previous</button>
+                        <button class="submit-button">Submit</button>
+                    </div>
+                </div>
+                <div id="results" style="display:none;">
+                    <h2 id="roleTitle"></h2>
+                    <p id="roleDescription"></p>
+                    <button id="roadmapBtn">View Roadmap</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Roadmap</a>
+            <a href="#">Role Match</a>
+        </div>
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram"></a>
+            <a href="#" aria-label="LinkedIn"></a>
+            <a href="#" aria-label="Twitter"></a>
+        </div>
+        <h1>GoalGuide.</h1>
+        <p class="footer-copy">&copy; 2025 GoalGuide. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
