@@ -139,7 +139,7 @@ function getScore(value) {
     }
 }
 
-submitBtn.addEventListener("click", (e) => {
+submitBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
     const formData = new FormData(document.querySelector("form"));
@@ -152,26 +152,146 @@ submitBtn.addEventListener("click", (e) => {
         if (key.startsWith("pt")) scores.traits += score;
     });
 
-    let role = "Generalist";
-    if (scores.hard >= 10 && scores.soft >= 8) {
-        role = "Software Engineer";
-    } else if (scores.traits >= 10 && scores.soft >= 8) {
-        role = "Team Leader";
-    } else if (scores.hard >= 8 && scores.traits >= 8) {
-        role = "Data Analyst";
-    } else if (scores.soft >= 10 && scores.traits >= 10) {
-        role = "UI/UX Designer";
-    } else if (scores.traits < 6 && scores.hard >= 10) {
-        role = "Independent Researcher";
+    // Show loading state
+    submitBtn.innerHTML = 'Analyzing...';
+    submitBtn.disabled = true;
+
+    const hobbies = document.getElementById("hobbies-input").value;
+
+    try {
+        const response = await fetch('http://localhost:3000/api/generate-role', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                softSkills: scores.soft,
+                hardSkills: scores.hard,
+                personalityTraits: scores.traits,
+                hobbies: hobbies
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        const data = await response.json();
+
+        document.getElementById("roleTitle").innerHTML = `Best match: <span>${data.role}</span>`;
+        document.getElementById("roleDescription").innerHTML = data.description;
+        document.getElementById("results").style.display = "block";
+
+        document.getElementById("roadmapBtn").onclick = async function () {
+            const btn = document.getElementById("roadmapBtn");
+            btn.innerHTML = 'Generating Roadmap...';
+            btn.disabled = true;
+
+            try {
+                const roadmapRes = await fetch('http://localhost:3000/api/generate-roadmap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: data.role })
+                });
+
+                if (!roadmapRes.ok) throw new Error('Failed to fetch roadmap');
+
+                const steps = await roadmapRes.json();
+
+                const stepsHtml = steps.map(step => `
+                    <div class="roadmap-step">
+                        <div class="step-number">${step.step}</div>
+                        <div class="step-content">
+                            <h4>${step.title}</h4>
+                            <p>${step.description}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('roadmapSteps').innerHTML = stepsHtml;
+                document.getElementById('roadmapContainer').style.display = 'block';
+
+                // gsap.from(".roadmap-step", { 
+                //     opacity: 0, 
+                //     x: -20, 
+                //     duration: 0.5, 
+                //     stagger: 0.2 
+                // });
+
+                btn.style.display = 'none'; // Hide button after generating
+            } catch (err) {
+                console.error(err);
+                alert("Failed to generate roadmap. Try again later.");
+                btn.innerHTML = 'View Roadmap';
+                btn.disabled = false;
+            }
+        };
+
+        gsap.from("#results", { opacity: 0, y: -20, duration: 1 });
+    } catch (error) {
+        console.error('Error fetching role:', error);
+        alert('There was an error connecting to the AI. Make sure your local server is running!');
+    } finally {
+        submitBtn.innerHTML = 'Submit';
+        submitBtn.disabled = false;
     }
-
-    document.getElementById("roleTitle").innerHTML = `Best match: <span>${role}</span>`;
-    document.getElementById("roleDescription").innerHTML = `Soft Skills: ${scores.soft}, Hard Skills: ${scores.hard}, Personality Traits: ${scores.traits}`;
-    document.getElementById("results").style.display = "block";
-
-    document.getElementById("roadmapBtn").onclick = function () {
-        alert("Roadmap feature coming soon! Stay tuned.");
-    };
-
-    gsap.from("#results", { opacity: 0, y: -20, duration: 1 });
 });
+
+const menuIcon = document.getElementById('menu-icon');
+const navList = document.getElementById('nav-list');
+
+if (menuIcon && navList) {
+    menuIcon.addEventListener('click', () => {
+        navList.classList.toggle('active');
+    });
+}
+
+// Fast Track Logic
+const fastTrackBtn = document.getElementById("fastTrackBtn");
+if (fastTrackBtn) {
+    fastTrackBtn.addEventListener("click", async () => {
+        const role = document.getElementById("fastTrackRole").value.trim();
+        if (!role) {
+            alert("Please enter a role first!");
+            return;
+        }
+
+        fastTrackBtn.innerHTML = "Generating...";
+        fastTrackBtn.disabled = true;
+
+        try {
+            const roadmapRes = await fetch('http://localhost:3000/api/generate-roadmap', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role: role })
+            });
+
+            if (!roadmapRes.ok) {
+                const errData = await roadmapRes.json().catch(() => ({}));
+                throw new Error(errData.error || 'Failed to fetch roadmap');
+            }
+
+            const steps = await roadmapRes.json();
+
+            const stepsHtml = steps.map(step => `
+                <div class="roadmap-step">
+                    <div class="step-number">${step.step}</div>
+                    <div class="step-content">
+                        <h4>${step.title}</h4>
+                        <p>${step.description}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('fastTrackRoadmapSteps').innerHTML = stepsHtml;
+            document.getElementById('fastTrackRoadmapContainer').style.display = 'block';
+
+        } catch (err) {
+            console.error(err);
+            alert("Error: " + err.message);
+        } finally {
+            fastTrackBtn.innerHTML = "Get Roadmap";
+            fastTrackBtn.disabled = false;
+        }
+    });
+}

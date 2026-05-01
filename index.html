@@ -12,34 +12,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
-    <title>GoalGuide</title>
+    <title>Meridian</title>
 </head>
 
 <body>
     <header>
         <nav>
-            <h1>GoalGuide</h1>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><button><a href="#">Roadmap</a></button></li>
-                <li><button><a href="#">Role Match</a></button></li>
+            <h1>Meridian</h1>
+            <div class="menu-icon" id="menu-icon">&#9776;</div>
+            <ul id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#footer">Contact</a></li>
+                <li><button><a href="#Assessment">Roadmap</a></button></li>
+                <li><button><a href="#Assessment">Role Match</a></button></li>
             </ul>
         </nav>
     </header>
     <main class="wrapper">
-        <section class="hero content">
+        <section id="home" class="hero content">
             <div class="title">
-                <h3>Goal<span>Guide</span></h3>
-                <p>Know your future with <span>AI.</span></p>
+                <h3>Merid<span>ian</span></h3>
+                <p>Your future, mapped by <span>AI.</span></p>
             </div>
             <div class="buttons">
-                <button class="feature-button">Check the Roadmap</button>
-                <button class="feature-button">Role Match</button>
+                <button class="feature-button"
+                    onclick="document.getElementById('Assessment').scrollIntoView({behavior: 'smooth'})">Check the
+                    Roadmap</button>
+                <button class="feature-button"
+                    onclick="document.getElementById('Assessment').scrollIntoView({behavior: 'smooth'})">Role
+                    Match</button>
             </div>
         </section>
-        <section class="about content">
+        <section id="about" class="about content">
             <h3>How It Works</h3>
             <div class="map">
                 <div class="step step-1">
@@ -55,7 +60,7 @@
                     <img src="assets/ai.png" alt="">
                     <div class="step-desc">
                         <h3>AI Analysis</h3>
-                        <p class="step-desc">Using advanced AI (powered by Gemini), GoalGuide matches your skills with
+                        <p class="step-desc">Using advanced AI (powered by Gemini), Meridian matches your skills with
                             real-world opportunities and creates personalized insights just for you.</p>
                     </div>
                 </div>
@@ -93,19 +98,19 @@
                 </div>
                 <div class="feature">
                     <h3>AI-Powered Insights</h3>
-                    <p>GoalGuide uses cutting-edge AI (Gemini API) to analyze your skills and interests, ensuring
+                    <p>Meridian uses cutting-edge AI (Gemini API) to analyze your skills and interests, ensuring
                         accurate and future-ready career recommendations.</p>
                 </div>
                 <div class="feature">
                     <h3>User-Friendly & Accessible</h3>
-                    <p>With a simple, interactive design, GoalGuide makes career planning easy and accessible for
+                    <p>With a simple, interactive design, Meridian makes career planning easy and accessible for
                         students and professionals alike.</p>
                 </div>
             </div>
         </section>
 
         <section class="standout content">
-            <h3>Why choose GoalGuide?</h3>
+            <h3>Why choose Meridian?</h3>
             <div class="stands">
                 <div class="stand">
                     <h3>Personalized Career Paths</h3>
@@ -121,14 +126,36 @@
                 </div>
                 <div class="stand">
                     <h3>Designed for Everyone</h3>
-                    <p>From students to professionals, GoalGuide is simple, accessible, and easy to use.</p>
+                    <p>From students to professionals, Meridian is simple, accessible, and easy to use.</p>
                 </div>
 
             </div>
         </section>
 
-        <section class="skills-form-section content">
-            <h3>Skills Assessment</h3>
+        <section class="skills-form-section content" id="Assessment">
+            <div class="fast-track-section" id="fast-track-container">
+                <h3 style="font-size: 3.5rem;">Already know your dream job?</h3>
+                <p>Skip the assessment and generate a custom roadmap instantly.</p>
+                <div class="fast-track-input-group">
+                    <input type="text" id="fastTrackRole"
+                        placeholder="e.g. Software Engineer, UI Designer, Marketing Manager...">
+                    <button type="button" id="fastTrackBtn">Get Roadmap</button>
+                </div>
+
+                <div id="fastTrackRoadmapContainer" style="display:none; margin-top: 30px;">
+                    <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; margin-bottom: 20px;">
+                        Your Custom Roadmap</h3>
+                    <div class="roadmap-steps" id="fastTrackRoadmapSteps">
+                        <!-- Roadmap steps injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <h3 style="margin-top: 40px;">Not sure? Take the Assessment</h3>
             <form>
                 <div class="skills-form active" id="ss-form">
                     <h4>Step 1 of 3: Soft Skills</h4>
@@ -438,6 +465,16 @@
                                 <label for="pt-q5-not-good">Not Important</label>
                             </div>
                         </div>
+                        <div class="question">
+                            <div class="question-text">
+                                <p><span style="font-weight: 700;">Bonus.</span> What are your biggest hobbies or
+                                    passions? (Optional)</p>
+                            </div>
+                            <div class="options">
+                                <textarea id="hobbies-input" rows="3"
+                                    placeholder="e.g. I love playing video games, organizing events, and drawing..."></textarea>
+                            </div>
+                        </div>
                     </div>
                     <div class="next-btn-div">
                         <button class="prev-button" id="pt-prev-button">Previous</button>
@@ -447,26 +484,59 @@
                 <div id="results" style="display:none;">
                     <h2 id="roleTitle"></h2>
                     <p id="roleDescription"></p>
-                    <button id="roadmapBtn">View Roadmap</button>
+                    <button id="roadmapBtn" type="button">View Roadmap</button>
+
+                    <div id="roadmapContainer" style="display:none; margin-top: 30px;">
+                        <h3
+                            style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; margin-bottom: 20px;">
+                            Your Custom Roadmap</h3>
+                        <div class="roadmap-steps" id="roadmapSteps">
+                            <!--  -->
+                        </div>
+                    </div>
                 </div>
             </form>
         </section>
     </main>
 
-    <footer>
-        <div class="footer-links">
-            <a href="#">About</a>
-            <a href="#">Contact</a>
-            <a href="#">Roadmap</a>
-            <a href="#">Role Match</a>
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="footer-nav">
+                <h4>Navigation</h4>
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Roadmap Generator</a>
+                <a href="#">Role Match</a>
+            </div>
+            <div class="footer-socials">
+                <h4>Connect</h4>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+            <div class="footer-cta">
+                <h4>Stay Updated</h4>
+                <p>Join our newsletter for the latest career insights and AI trends.</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
         </div>
-        <div class="footer-social">
-            <a href="#" aria-label="Instagram"></a>
-            <a href="#" aria-label="LinkedIn"></a>
-            <a href="#" aria-label="Twitter"></a>
+
+        <div class="footer-middle">
+            <h1 class="footer-logo">Mer<span>idian.</span></h1>
         </div>
-        <h1>GoalGuide.</h1>
-        <p class="footer-copy">&copy; 2025 GoalGuide. All rights reserved.</p>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Meridian. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
