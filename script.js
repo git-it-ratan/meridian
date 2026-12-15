@@ -1,5 +1,24 @@
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
+// Empty on localhost and on a host that runs server.js. Set in config.js
+// when the HTML is on GitHub Pages and the API is on another public URL.
+const API_BASE = (window.MERIDIAN_API || "").replace(/\/$/, "");
+
+function apiUrl(path) {
+    return `${API_BASE}${path}`;
+}
+
+function connectionErrorMessage() {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+        return "There was an error connecting to the AI. Make sure your local server is running!";
+    }
+    if (!API_BASE) {
+        return "This page is on GitHub Pages, which cannot run the AI server. Deploy server.js and set MERIDIAN_API in config.js to that public URL.";
+    }
+    return "There was an error connecting to the AI server. If it was asleep, wait a minute and try again.";
+}
+
 const features = document.querySelectorAll('.feature');
 const stands = document.querySelectorAll('.stand');
 
@@ -159,7 +178,7 @@ submitBtn.addEventListener("click", async (e) => {
     const hobbies = document.getElementById("hobbies-input").value;
 
     try {
-        const response = await fetch('http://localhost:3000/api/generate-role', {
+        const response = await fetch(apiUrl('/api/generate-role'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -188,7 +207,7 @@ submitBtn.addEventListener("click", async (e) => {
             btn.disabled = true;
 
             try {
-                const roadmapRes = await fetch('http://localhost:3000/api/generate-roadmap', {
+                const roadmapRes = await fetch(apiUrl('/api/generate-roadmap'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ role: data.role })
@@ -230,7 +249,7 @@ submitBtn.addEventListener("click", async (e) => {
         gsap.from("#results", { opacity: 0, y: -20, duration: 1 });
     } catch (error) {
         console.error('Error fetching role:', error);
-        alert('There was an error connecting to the AI. Make sure your local server is running!');
+        alert(connectionErrorMessage());
     } finally {
         submitBtn.innerHTML = 'Submit';
         submitBtn.disabled = false;
@@ -260,7 +279,7 @@ if (fastTrackBtn) {
         fastTrackBtn.disabled = true;
 
         try {
-            const roadmapRes = await fetch('http://localhost:3000/api/generate-roadmap', {
+            const roadmapRes = await fetch(apiUrl('/api/generate-roadmap'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ role: role })
@@ -288,7 +307,7 @@ if (fastTrackBtn) {
 
         } catch (err) {
             console.error(err);
-            alert("Error: " + err.message);
+            alert(err.message === "Failed to fetch" ? connectionErrorMessage() : "Error: " + err.message);
         } finally {
             fastTrackBtn.innerHTML = "Get Roadmap";
             fastTrackBtn.disabled = false;
