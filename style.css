@@ -871,7 +871,13 @@ footer::before {
 .footer-socials {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
+}
+
+.footer-nav .links {
+    width: 100%;
+    display: flex;
+    gap: 80px;
 }
 
 .footer-top h4 {
