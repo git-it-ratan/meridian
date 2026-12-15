@@ -1,7 +1,5 @@
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
-// Empty on localhost and on a host that runs server.js. Set in config.js
-// when the HTML is on GitHub Pages and the API is on another public URL.
 const API_BASE = (window.MERIDIAN_API || "").replace(/\/$/, "");
 
 function apiUrl(path) {
